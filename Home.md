@@ -4,6 +4,7 @@
 |---|---|  
 | !TAGS | --- |
 |[!fragment](#!fragment)| Load scenes from another file into current file ...|  
+|[!function](#!function)| Write code as a function in js ...|  
 |[!binary](#!binary)| Transform file to binary ...|  
 | DOC | --- |
 |[Doc/Guide/MD](#Doc/Guide/MD)| Auto scan file to detect the comment format which is generated to markdown document ...|  
@@ -202,6 +203,16 @@ Load scenes from another file into current file
 ```
 
 
+## !function <a name="!function"></a>
+Write code as a function in js  
+
+```yaml
+- Script/Js: !function |
+    console.log('oldAge', age)
+    $.proxy.setVar('newAge', age + 10)
+```
+
+
 ## !binary <a name="!binary"></a>
 Transform file to binary  
 
@@ -321,7 +332,7 @@ Embed javascript code into scene
 - Vars:
     name: 10
 
-- Script/Js: |
+- Script/Js: !function |
     console.log('oldValue', name)
     $.proxy.setVar('newName', name + 10)      # `$` is referenced to `Js` element in `Script`
 
@@ -723,6 +734,8 @@ Get user input from keyboard
 - UserInput:
     - title: Enter your name
       type: text # Default is text if not specific
+      format: !function |
+        vl => vl.toUpperCase()
       var: name
       required: true
 
