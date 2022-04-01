@@ -3,7 +3,6 @@
 | Element | Description |  
 |---|---|  
 | !TAGS | --- |
-|[!fragment](#!Tags%2F!fragment)| Load scenes from another file into current file ...|  
 |[!function](#!Tags%2F!function)| Write code as a function in js ...|  
 |[!tag](#!Tags%2F!tag)| Lazy load tag ...|  
 |[!tag tags/binary](#!Tags%2F!tag%20tags%2Fbinary)| Transform file to binary ...|  
@@ -40,6 +39,7 @@
 |[File/Writer](#File%2C%20Output%2FFile%2FWriter)| Write content to a file ...|  
 | --- | --- |
 |[Delay](#Delay)| Program will be delayed at here after specific time then it keeps playing next steps ...|  
+|[Fragment](#Fragment)| Load a scenario file (URL or file local) in the scenario. ...|  
 |[Group](#Group)| Group contains 1 or many elements ...|  
 |[Pause](#Pause)| Program will be paused and wait user input ...|  
 |[Templates](#Templates)| Declare elements which not `inited` or `run` ...|  
@@ -186,9 +186,9 @@ vars:                                               # Declare global variables, 
   user:
     id_test: 1                                      # env USER_ID_TEST=
 stepDelay: 1s                                       # Each of steps will delay 1s before play the next
-steps:                                              # Includes all which you want to do
-  - !fragment ./scene1.yas.yaml
-  - !fragment ./scene2.yas.yaml
+steps:                                              # Includes all which you want to do (URL or file local)
+  - Fragment ./scene1.yas.yaml
+  - Fragment ./scene2.yas.yaml
   - extension_name1:
   - extensions_folders/custom1:
   - Script/Js: |
@@ -201,29 +201,13 @@ steps:                                              # Includes all which you wan
 A simple scenario file  
 
 ```yaml
-- !fragment ./scene1.yas.yaml
-- !fragment ./scene2.yas.yaml
+- Fragment ./scene1.yas.yaml                        # Includes all which you want to do (URL or file local)
+- Fragment ./scene2.yas.yaml
 ```
 
 
   
 # Details
-## !fragment <a name="!Tags%2F!fragment"></a>  
-`(!Tags)`  
-Load scenes from another file into current file  
-
-```yaml
-- Group:
-    steps:
-      - !fragment ./examples/scene_1.yas.yaml
-      - Echo: Loaded scene 1 successfully
-
-      - !fragment ./examples/scene_2.yas.yaml
-      - Echo: Loaded scene 2 successfully
-```
-
-<br/>
-
 ## !function <a name="!Tags%2F!function"></a>  
 `(!Tags)`  
 Write code as a function in js  
@@ -951,7 +935,6 @@ Print data to screen
 <br/>
 
 ## Delay <a name="Delay"></a>  
-`(undefined)`  
 Program will be delayed at here after specific time then it keeps playing next steps  
 
 ```yaml
@@ -978,8 +961,21 @@ Program will be delayed at here after specific time then it keeps playing next s
 
 <br/>
 
+## Fragment <a name="Fragment"></a>  
+Load a scenario file (URL or file local) in the scenario.  
+
+```yaml
+- Fragment: http://raw.github.../scenario1.yas.yaml
+
+- Fragment:
+    title: Load from another file
+    file: ./scenario1.yas.yaml
+    password: $PASS_TO_DECRYPT
+```
+
+<br/>
+
 ## Group <a name="Group"></a>  
-`(undefined)`  
 Group contains 1 or many elements  
 
 ```yaml
@@ -1005,7 +1001,6 @@ Group contains 1 or many elements
 <br/>
 
 ## Pause <a name="Pause"></a>  
-`(undefined)`  
 Program will be paused and wait user input  
 
 ```yaml
@@ -1025,7 +1020,6 @@ Program will be paused and wait user input
 <br/>
 
 ## Templates <a name="Templates"></a>  
-`(undefined)`  
 Declare elements which not `inited` or `run`
 It's only used for `extends` or `inherit` purposes  
 
@@ -1056,7 +1050,6 @@ It's only used for `extends` or `inherit` purposes
 <br/>
 
 ## Validate <a name="Validate"></a>  
-`(undefined)`  
 Validate data in running progress
 Currently only support chai `https://www.chaijs.com`  
 
@@ -1075,7 +1068,6 @@ Currently only support chai `https://www.chaijs.com`
 <br/>
 
 ## Vars <a name="Vars"></a>  
-`(undefined)`  
 Declare variables in scene  
 
 ```yaml
